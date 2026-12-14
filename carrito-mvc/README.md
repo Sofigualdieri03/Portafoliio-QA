@@ -39,3 +39,6 @@ Trello (registro de resultados) · Postman · GitHub
 ## Archivos
 - `casos-de-prueba.csv`: observaciones y pruebas completas
 - `evidencias/`: capturas
+- ## Mejoras implementadas
+Se corrigieron 10 observaciones, incluidos 2 bugs críticos (P0).
+Ver el detalle en [mejoras-implementadas.md](mejoras-implementadas.md).
