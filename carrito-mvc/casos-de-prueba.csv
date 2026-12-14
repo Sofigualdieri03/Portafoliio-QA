@@ -1,0 +1,29 @@
+﻿ID,Tipo de registro,Pantalla,Rol,Descripción,Clasificación,Prioridad,Estado
+O01,Observación,Home,Todos,"El botón ""Inicializar Base de Datos"" lo ve cualquier usuario",Seguridad,P1,Pendiente
+O02,Observación,Empleados,Empleado,Legajos repetidos: falta un índice único en el legajo,Bug,P0,Pendiente
+O03,Observación,Empleados,Empleado,Editar un empleado le rompe el login,Bug,P0,Corregido
+O04,Observación,Clientes,Empleado,El alta de cliente no crea la cuenta de usuario ni el carrito,Bug,P0,Corregido
+O05,Observación,Clientes,Empleado,Sacar Eliminar para cuidar el historial de compras,Mejora,P2,Pendiente
+O06,Observación,Productos,Visitante,"Al agregar al carrito sin sesión, después del login el producto no se agrega",Bug,P0,Parcial (ya no da error)
+O07,Observación,"Categorías, Marcas, Empleados, Clientes",Empleado,"El título dice ""Index"" en lugar del nombre de la sección",Visual,P3,Corregido
+O08,Observación,ABM,Empleado,"""Create New"" en inglés y como link",Visual,P3,Corregido
+O09,Observación,ABM,Empleado,"Editar, Detalles y Deshabilitar son links en lugar de botones",Visual,P3,Corregido
+O10,Observación,Sucursales,Empleado,Al habilitar o deshabilitar no aparece mensaje de éxito,Mejora,P2,Corregido
+O11,Observación,Productos,Empleado,La columna Categoría muestra la descripción en vez del nombre,Bug,P1,Corregido
+O12,Observación,Sucursales,Cliente / Visitante,Se ven las sucursales deshabilitadas,Requisito,P1,Corregido
+O13,Observación,Detalle y formularios,Todos,"""Volver a la lista"" es un link en lugar de botón",Visual,P3,Parcial
+O14,Observación,Menú,Cliente,Mostrar la cantidad al lado del ícono de Mi carrito,Mejora,P3,Fuera de alcance
+O15,Observación,Mi carrito,Cliente,Sacar los campos Activo y Cliente del carrito,Visual,P3,Fuera de alcance
+O16,Observación,Mi carrito,Cliente,Con el carrito vacío siguen apareciendo Vaciar y Comprar,Mejora,P2,Corregido
+O17,Observación,Mis datos,Cliente,"El teléfono acepta valores inválidos como ""123""",Validación,P2,Pendiente
+O18,Observación,Base de datos,Todos,Datos viejos de prueba en la base,Datos,P1,Pendiente
+P01,Prueba,Menú,Todos,"El menú cambia según el rol (visitante, empleado, cliente)",Funcional,,OK
+P02,Prueba,Productos,Cliente,No se puede agregar al carrito un producto pausado; muestra error,Funcional,,OK
+P03,Prueba,Mi carrito,Cliente,Vaciar carrito pide confirmación y el carrito sigue activo,Funcional,,OK
+P04,Prueba,Compra,Cliente,Compra sin stock en ninguna sucursal: avisa y ofrece cancelar o volver,Funcional,,OK
+P05,Prueba,Compra,Cliente,"Compra completa: agradecimiento, código, fecha y hora, sucursal y detalle",Funcional,,OK
+P06,Prueba,Mis compras,Cliente,Mis compras muestra la compra nueva,Funcional,,OK
+P07,Prueba,Mis datos,Cliente,Solo se pueden editar el teléfono y el domicilio,Funcional,,OK
+P08,Prueba,Compras del mes,Empleado,El empleado ve la compra en Compras del mes,Funcional,,OK
+P09,Prueba,Sucursales,Cliente,El cliente ve los productos de la sucursal pero no las cantidades,Funcional,,OK
+P10,Prueba,Categorías y Marcas,Empleado,No existe la acción para eliminar Categorías y Marcas,Funcional,,OK
