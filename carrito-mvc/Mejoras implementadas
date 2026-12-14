@@ -1,0 +1,105 @@
+*Mejoras implementadas
+-Se priorizaron las observaciones de mayor impacto (P0 y P1) y las de usabilidad. Cada mejora sigue el mismo circuito: problema → causa → mejora → verificación.
+-O03 · Editar un empleado le rompía el login (P0)
+
+-Problema: después de editar los datos de un empleado desde el panel, ese empleado ya no podía iniciar sesión.
+
+-Causa: la edición guardaba el objeto que llegaba del formulario y pisaba los datos de Identity (usuario y contraseña) con valores vacíos.
+
+-Mejora: se busca el empleado real en la base, se copian solo los campos editables y se guarda con UserManager, que mantiene los datos de acceso. La contraseña, el legajo y la fecha de alta no se tocan.
+
+/*csharp
+var empleadoDb = await _context.Empleado.FindAsync(id);
+
+empleadoDb.Dni = empleado.Dni;
+empleadoDb.Nombre = empleado.Nombre;
+empleadoDb.Apellido = empleado.Apellido;
+empleadoDb.Telefono = empleado.Telefono;
+empleadoDb.Direccion = empleado.Direccion;
+empleadoDb.Email = empleado.Email;
+empleadoDb.UserName = empleado.Email;*/
+
+var resultado = await _userManager.UpdateAsync(empleadoDb);
+
+-Verificación: se editó el teléfono de un empleado, se cerró sesión y el empleado volvió a ingresar con su contraseña sin problemas.
+
+*O04 · Clientes creados sin usuario ni carrito (P0)
+
+-Problema: un cliente dado de alta desde el panel de empleados no podía iniciar sesión ni comprar.
+
+-Causa: el alta generada por scaffolding guardaba el cliente en la tabla, pero no creaba su cuenta de Identity, no le asignaba rol y no le generaba el carrito.
+
+-Mejora: el alta ahora valida que el DNI no exista, crea el usuario con UserManager, le asigna el rol Cliente y le genera un carrito activo, como pide el enunciado.
+
+/*csharp
+var resultado = await _userManager.CreateAsync(cliente, Configs.DefaultPassword);
+await _userManager.AddToRoleAsync(cliente, Roles.Cliente);
+
+// Carrito activo automático
+_context.Carrito.Add(new Carrito { Activo = true, ClienteId = cliente.Id });*/
+
+-Verificación: se creó un cliente desde el panel, inició sesión con la contraseña por defecto y vio su carrito vacío listo para usar.
+
+* O12 · El cliente veía sucursales deshabilitadas (P1)
+
+-Problema: clientes y visitantes veían en el listado las sucursales dadas de baja, con la columna "Activa".
+
+-Mejora: el listado filtra según el rol. El empleado ve todas para poder volver a habilitarlas; el cliente y el visitante solo ven las activas.
+
+/*csharp
+if (!User.IsInRole(Roles.Empleado) && !User.IsInRole(Roles.Administrador))
+{
+    sucursales = sucursales.Where(s => s.Activa);
+}
+
+-Verificación: se deshabilitó una sucursal como empleado y, al entrar como cliente, ya no aparecía en el listado.*/
+
+
+*O11 · La columna Categoría mostraba la descripción (P1)
+
+-Problema: en el listado de productos, la columna Categoría mostraba el texto de descripción en lugar del nombre.
+
+-Mejora: se cambió la propiedad que se muestra en la vista.
+
+/*html
+<small class="text-muted">@item.Categoria?.Nombre · @item.Marca?.Nombre</small>
+
+Verificación: el listado muestra el nombre de la categoría y la marca de cada producto.
+
+O16 · Carrito vacío con botones activos (P2)
+
+Problema: con el carrito vacío seguían apareciendo los botones Vaciar y Comprar.
+
+Mejora: si el carrito no tiene ítems, se ocultan los botones y se muestra un mensaje.
+
+html
+else if (Model.CarritoItems == null || !Model.CarritoItems.Any())
+{
+    <div class="alert alert-info" role="alert">Tu carrito está vacío.</div>
+}*/
+
+-Verificación: con el carrito vacío solo se ve el mensaje; al agregar un producto aparecen Vaciar y Comprar.
+
+*O10 · Sin confirmación al habilitar o deshabilitar sucursales (P2)
+
+-Problema: el empleado no recibía ningún aviso después de habilitar o deshabilitar una sucursal.
+
+-Mejora: se agregó un mensaje de éxito en ambas acciones.
+
+/*csharp
+TempData["SuccessMessage"] = "Sucursal deshabilitada correctamente.";*/
+
+-Verificación: al habilitar y deshabilitar una sucursal aparece el mensaje correspondiente.
+
+Mejoras de interfaz (P3)
+O07: títulos de los ABM en español con el nombre de la sección, en lugar de "Index".
+O08 y O09: acciones como botones de Bootstrap en lugar de links, y textos en español ("Crear", "Editar").
+O13: "Volver a la lista" como botón (btn btn-secondary) en todas las vistas.
+Mejora adicional: índices únicos
+
+*Además de las validaciones en los controllers, se agregaron índices únicos en la base para que no se repitan nombres de productos, categorías, marcas y sucursales, ni el DNI de las personas.
+
+/*csharp
+modelBuilder.Entity<Persona>()
+    .HasIndex(p => p.Dni)
+    .IsUnique();*/
