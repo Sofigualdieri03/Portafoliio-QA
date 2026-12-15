@@ -33,9 +33,14 @@ Algunos hallazgos destacados:
 - **P1:** el botón "Inicializar Base de Datos" lo puede ver cualquier usuario.
 - **P2:** el campo Teléfono acepta valores inválidos como "123".
 
-## Herramientas
-Trello (registro de resultados) · Postman · GitHub
+## Registro de pruebas
+- [Matriz de pruebas en Google Sheets]([PEGAR-LINK-DE-LA-HOJA](https://docs.google.com/spreadsheets/d/1IoOOt6mGZdQePGshtYU2hXMPiZUXDpZLWklqHd5PKb8/edit?usp=sharing)): casos, observaciones, prioridad y estado.
+- [Tablero de Trello](https://trello.com/invite/b/6b207b9b42e2f5a8725e5427/ATTI2a572585557e2c6f8eb7434e48ba2017E3AE97BC/mvc-carrito-de-compras): seguimiento de bugs (pendientes, en análisis y hechos).
+- `casos-de-prueba.csv`: copia de la matriz dentro del repo.
+- [Mejoras implementadas](mejoras-implementadas.md): bugs corregidos con causa, solución y evidencia.
 
+## Herramientas
+Google Sheets · Trello · Postman · GitHub · Visual Studio
 ## Archivos
 - `casos-de-prueba.csv`: observaciones y pruebas completas
 - `evidencias/`: capturas
